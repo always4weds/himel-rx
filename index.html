@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Himel | Digital Prescription System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #e91e8c;
+  --pink-light: #ff6ec7;
+  --pink-soft: #fce4f3;
+  --pink-deep: #9c0e5a;
+  --rose: #f48fb1;
+  --white: #ffffff;
+  --off-white: #fdf6fb;
+  --text: #2d1a26;
+  --text-light: #7a5068;
+  --border: #f0c6e0;
+  --shadow: rgba(233,30,140,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== PAGES ===== */
+.page { display: none; min-height: 100vh; position: relative; }
+.page.active { display: flex; }
+
+/* ===== TRANSITIONS ===== */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-30px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233,30,140,0.3); }
+  50%      { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(233,30,140,0); }
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  14%     { transform: scale(1.1); }
+  28%     { transform: scale(1); }
+  42%     { transform: scale(1.08); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  70%  { transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes patientReset {
+  0%   { opacity: 0; transform: translateX(60px) scale(0.95); }
+  60%  { transform: translateX(-8px) scale(1.01); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.page-enter { animation: fadeSlideIn 0.5s cubic-bezier(.4,0,.2,1) forwards; }
+.page-exit  { animation: fadeSlideOut 0.35s cubic-bezier(.4,0,.2,1) forwards; }
+
+/* ========================================
+   PAGE 1 — LOGIN
+======================================== */
+#page-login {
+  background: linear-gradient(135deg, #fce4f3 0%, #fff0f9 40%, #fdf6fb 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233,30,140,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.login-bg-circle.c1 { width: 600px; height: 600px; top: -200px; right: -150px; }
+.login-bg-circle.c2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+.login-bg-circle.c3 { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: float 6s ease-in-out infinite; }
+
+.login-cross {
+  position: absolute;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.login-cross.lc1 { top: 10%; left: 5%; font-size: 80px; color: var(--pink); animation: float 8s ease-in-out infinite; }
+.login-cross.lc2 { bottom: 15%; right: 8%; font-size: 50px; color: var(--pink); animation: float 6s ease-in-out infinite 2s; }
+.login-cross.lc3 { top: 60%; left: 3%; font-size: 35px; color: var(--pink); animation: float 10s ease-in-out infinite 1s; }
+
+.login-card {
+  background: white;
+  border-radius: 28px;
+  padding: 52px 44px 44px;
+  width: 90%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(233,30,140,0.12), 0 4px 20px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 2;
+  animation: scaleIn 0.7s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+.login-icon {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 42px;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+.login-welcome {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  text-align: center;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.login-welcome span { color: var(--pink); }
+
+.login-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+.login-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.login-input-wrap {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 15px 50px 15px 18px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.login-input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(233,30,140,0.08);
+  background: white;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-light);
+  padding: 4px;
+  transition: color 0.2s;
+}
+.eye-btn:hover { color: var(--pink); }
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pulse 3s ease-in-out infinite;
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,30,140,0.35); }
+.login-btn:active { transform: translateY(0); }
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  width: 10px; height: 10px;
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+/* Error popup */
+.error-popup {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  background: #fff;
+  border: 2px solid #ff4d80;
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c0004a;
+  box-shadow: 0 8px 30px rgba(255,77,128,0.2);
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+  white-space: nowrap;
+}
+.error-popup.show { transform: translateX(-50%) translateY(0); }
+
+/* ========================================
+   PAGE 2 — LOCATION SELECT
+======================================== */
+#page-location {
+  background: linear-gradient(160deg, #fce4f3 0%, #fdf6fb 60%, #fff0f9 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.loc-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(233,30,140,0.05) 0%, transparent 70%);
+}
+
+.loc-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  width: 90%; max-width: 600px;
+}
+
+.loc-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 8px;
+}
+.loc-sub {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.loc-cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.loc-card {
+  background: white;
+  border: 2.5px solid var(--border);
+  border-radius: 22px;
+  padding: 36px 28px;
+  width: 240px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  overflow: hidden;
+}
+.loc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--pink-soft), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 20px;
+}
+.loc-card:hover { border-color: var(--pink); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(233,30,140,0.15); }
+.loc-card:hover::before { opacity: 1; }
+.loc-card.selected { border-color: var(--pink); background: linear-gradient(135deg, #fff0f9, white); box-shadow: 0 16px 40px rgba(233,30,140,0.2); }
+
+.loc-num {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 16px;
+  margin: 0 auto 16px;
+  position: relative; z-index: 1;
+}
+.loc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.loc-addr {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.5;
+  position: relative; z-index: 1;
+}
+
+.loc-pin { font-size: 28px; margin-bottom: 12px; animation: float 4s ease-in-out infinite; }
+
+.loc-continue-btn {
+  margin-top: 40px;
+  padding: 16px 52px;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 8px 24px rgba(233,30,140,0.3);
+}
+.loc-continue-btn.visible { opacity: 1; transform: translateY(0); }
+.loc-continue-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(233,30,140,0.4); }
+
+/* ========================================
+   PAGE 3 — PRESCRIPTION FORM
+======================================== */
+#page-form {
+  flex-direction: column;
+  background: var(--off-white);
+  min-height: 100vh;
+}
+
+.form-topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(233,30,140,0.06);
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+.topbar-loc {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--pink-soft);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pink-deep);
+}
+.topbar-loc-dot {
+  width: 8px; height: 8px;
+  background: var(--pink);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.form-body {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+  width: 100%;
+}
+
+.section-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(233,30,140,0.06);
+  border: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media(max-width:600px) { .form-grid { grid-template-columns: 1fr; } }
+
+.f-group { display: flex; flex-direction: column; gap: 6px; }
+.f-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+}
+.f-input, .f-select {
+  padding: 13px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--off-white);
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+  -webkit-appearance: none;
+}
+.f-input:focus, .f-select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(233,30,140,0.08);
+  background: white;
+}
+
+/* Med Table */
+.med-table-wrap {
+  overflow-x: auto;
+}
+.med-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+.med-table th {
+  background: linear-gradient(135deg, var(--pink-soft), #fff0f9);
+  color: var(--pink-deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.med-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #fce4f3;
+  vertical-align: middle;
+}
+.med-table tr:last-child td { border-bottom: none; }
+.med-table tr.med-row-anim {
+  animation: fadeSlideIn 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.med-input, .med-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--off-white);
+  outline: none;
+  transition: border 0.25s, box-shadow 0.25s;
+}
+.med-input:focus, .med-select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(233,30,140,0.07);
+  background: white;
+}
+
+/* Dosage toggle */
+.dose-row {
+  display: flex; gap: 6px; align-items: center;
+}
+.dose-cell {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; color: var(--text-light);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: white;
+  transition: all 0.2s;
+  user-select: none;
+  min-width: 40px; justify-content: center;
+}
+.dose-cell.on {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+  color: var(--pink-deep);
+}
+.dose-mark { font-size: 10px; }
+
+.del-btn {
+  background: #fff0f5;
+  border: 1.5px solid #ffc0d8;
+  color: #e91e8c;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.del-btn:hover { background: #ffe0ee; border-color: var(--pink); }
+
+.add-med-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--pink-soft), #fff0f9);
+  border: 2px dashed var(--rose);
+  border-radius: 12px;
+  color: var(--pink-deep);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: all 0.25s;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+  justify-content: center;
+}
+.add-med-btn:hover { background: var(--pink-soft); border-color: var(--pink); transform: translateY(-1px); }
+
+/* Test section */
+.test-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; min-height: 10px; }
+.test-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--pink-soft), #fff0f9);
+  border: 1.5px solid var(--rose);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pink-deep);
+  animation: popIn 0.35s cubic-bezier(.4,0,.2,1);
+}
+.test-chip-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--rose); font-size: 16px; line-height: 1;
+  padding: 0; transition: color 0.2s;
+}
+.test-chip-del:hover { color: var(--pink); }
+
+.test-add-row {
+  display: flex; gap: 10px;
+}
+.test-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border 0.3s;
+  background: var(--off-white);
+}
+.test-input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(233,30,140,0.07); background: white; }
+
+.test-add-btn {
+  padding: 12px 22px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  color: white; border: none; border-radius: 12px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.test-add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(233,30,140,0.3); }
+
+/* Action buttons */
+.form-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-top: 4px;
+}
+.btn-print {
+  flex: 1;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  color: white; border: none; border-radius: 14px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 8px 24px rgba(233,30,140,0.25);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-print:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(233,30,140,0.35); }
+
+.btn-next-patient {
+  flex: 1;
+  padding: 16px 32px;
+  background: white;
+  color: var(--pink-deep); border: 2px solid var(--pink);
+  border-radius: 14px;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-next-patient:hover { background: var(--pink-soft); transform: translateY(-3px); }
+
+
+/* ========================================
+   PRESCRIPTION PRINT LAYOUT
+======================================== */
+#rx-printout {
+  display: none;
+  background: white;
+  color: #1a1a2e;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.rx-watermark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-35deg);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 90px;
+  font-weight: 700;
+  color: rgba(233,30,140,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+  letter-spacing: 0.1em;
+}
+
+.rx-page-header {
+  border-bottom: 3px solid #e91e8c;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative; z-index: 1;
+}
+
+.rx-clinic-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #9c0e5a;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  max-width: 200px;
+}
+.rx-clinic-tagline {
+  font-size: 10px;
+  color: #c2688b;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.rx-doc-block { text-align: right; }
+.rx-doc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #9c0e5a;
+}
+.rx-doc-degree {
+  font-size: 11px;
+  color: #555;
+  font-style: italic;
+  margin-top: 2px;
+}
+.rx-doc-exp {
+  font-size: 10.5px;
+  color: #555;
+  margin-top: 2px;
+}
+.rx-doc-contact {
+  font-size: 10px;
+  color: #888;
+  margin-top: 4px;
+}
+.rx-chamber-line {
+  font-size: 10.5px;
+  color: #e91e8c;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.rx-patient-strip {
+  background: linear-gradient(135deg, #fce4f3, #fff0f9);
+  border: 1px solid #f48fb1;
+  border-radius: 8px;
+  padding: 9px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  position: relative; z-index: 1;
+}
+.rx-patient-strip span { color: #555; }
+.rx-patient-strip strong { color: #9c0e5a; }
+
+.rx-date-line {
+  text-align: right;
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+
+/* TWO COLUMN LAYOUT */
+.rx-body {
+  display: flex;
+  gap: 18px;
+  position: relative; z-index: 1;
+}
+
+.rx-left { flex: 1; min-width: 0; }
+.rx-right { width: 160px; flex-shrink: 0; }
+
+/* Left: Medicines */
+.rx-symbol-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.rx-symbol {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: #e91e8c;
+  line-height: 1;
+}
+.rx-symbol-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(to right, #f48fb1, transparent);
+}
+
+.rx-med-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f0c6e0;
+  page-break-inside: avoid;
+}
+.rx-med-item:last-child { border-bottom: none; }
+
+.rx-med-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #e91e8c;
+  min-width: 26px;
+  padding-top: 1px;
+}
+.rx-med-details { flex: 1; }
+.rx-med-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 2px;
+}
+.rx-med-type-badge {
+  display: inline-block;
+  background: #fce4f3;
+  color: #9c0e5a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.rx-med-dose { font-size: 12px; color: #555; margin-top: 2px; }
+.rx-dose-boxes {
+  display: flex; gap: 4px; align-items: center;
+}
+.rx-dose-box {
+  width: 22px; height: 22px;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+}
+.rx-dose-box.filled { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+.rx-dose-sep { font-size: 12px; color: #999; }
+
+/* Right: Tests */
+.rx-tests-box {
+  border: 1.5px solid #e91e8c;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.rx-tests-title {
+  background: linear-gradient(135deg, #e91e8c, #9c0e5a);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  text-align: center;
+}
+.rx-tests-list {
+  padding: 10px 12px;
+}
+.rx-test-item {
+  font-size: 12px;
+  color: #333;
+  padding: 5px 0;
+  border-bottom: 1px dotted #f0c6e0;
+  display: flex; align-items: center; gap: 6px;
+}
+.rx-test-item:last-child { border-bottom: none; }
+.rx-test-bullet { color: #e91e8c; font-size: 10px; }
+
+/* Signature area */
+.rx-footer {
+  margin-top: 36px;
+  display: flex;
+  justify-content: flex-end;
+  position: relative; z-index: 1;
+}
+.rx-sign-block {
+  text-align: center;
+  width: 180px;
+}
+.rx-sign-line {
+  height: 1px; background: #333;
+  margin-bottom: 6px;
+}
+.rx-sign-name {
+  font-size: 11px;
+  color: #555;
+  font-weight: 600;
+}
+.rx-sign-title { font-size: 10px; color: #888; margin-top: 2px; }
+
+/* Page break */
+.rx-page-break { page-break-before: always; }
+.rx-continued {
+  font-size: 10px; color: #aaa;
+  text-align: center; padding: 8px 0;
+  font-style: italic;
+}
+
+/* Seal */
+.rx-seal {
+  display: none;
+}
+
+/* ========================================
+   PRINT MEDIA
+======================================== */
+@media print {
+  body > * { display: none !important; }
+  #rx-printout { display: block !important; }
+  body { background: white; margin: 0; padding: 0; }
+  @page { margin: 10mm; size: A4; }
+  .no-print { display: none !important; }
+  .rx-page-wrap { page-break-after: auto; }
+  .rx-page-wrap:last-child { page-break-after: avoid; }
+}
+
+/* ========================================
+   NEXT PATIENT TRANSITION
+======================================== */
+.patient-reset-anim {
+  animation: patientReset 0.55s cubic-bezier(.4,0,.2,1);
+}
+
+/* Floating particles */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: float-particle 1s ease-out forwards;
+}
+@keyframes float-particle {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.3); }
+}
+</style>
+</head>
+<body>
+
+<!-- ERROR POPUP -->
+<div class="error-popup" id="error-popup">⚠️ Wrong password — try again!</div>
+
+<!-- ==================== PAGE 1: LOGIN ==================== -->
+<div class="page active" id="page-login">
+  <div class="login-bg-circle c1"></div>
+  <div class="login-bg-circle c2"></div>
+  <div class="login-bg-circle c3"></div>
+  <div class="login-cross lc1">✚</div>
+  <div class="login-cross lc2">✚</div>
+  <div class="login-cross lc3">✚</div>
+
+  <div class="login-card">
+    <div class="login-icon">🩺</div>
+    <h1 class="login-welcome">WELCOME<br><span>MEHEDI HASAN CHOWDHURY</span></h1>
+    <p class="login-sub">Prescription Management System</p>
+
+    <label class="login-label">Password</label>
+    <div class="login-input-wrap">
+      <input class="login-input" id="pw-input" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="eye-btn" id="eye-btn" onclick="toggleEye()">👁</button>
+    </div>
+
+    <button class="login-btn" id="login-btn" onclick="doLogin()">
+      LOGIN &nbsp; →
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: LOCATION ==================== -->
+<div class="page" id="page-location">
+  <div class="loc-bg"></div>
+  <div class="loc-content">
+    <h2 class="loc-heading" style="animation:fadeSlideIn 0.6s ease forwards;">Good to have you, Doctor 👋</h2>
+    <p class="loc-sub" style="animation:fadeSlideIn 0.6s 0.1s ease forwards;opacity:0;animation-fill-mode:forwards;">Which chamber are you currently at?</p>
+
+    <div class="loc-cards">
+      <div class="loc-card" id="loc-card-1" onclick="selectLocation(1)">
+        <div class="loc-pin">📍</div>
+        <div class="loc-num">1</div>
+        <div class="loc-name">RAYERBAG CENTER</div>
+        <div class="loc-addr">Rayerbag, Dhaka</div>
+      </div>
+      <div class="loc-card" id="loc-card-2" onclick="selectLocation(2)">
+        <div class="loc-pin" style="animation-delay:1s;">📍</div>
+        <div class="loc-num">2</div>
+        <div class="loc-name">DHANMONDI 27</div>
+        <div class="loc-addr">Dhanmondi 27 Allyway, Dhaka</div>
+      </div>
+    </div>
+
+    <button class="loc-continue-btn" id="loc-continue" onclick="goToForm()">
+      Continue &nbsp; →
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: FORM ==================== -->
+<div class="page" id="page-form">
+  <div style="width:100%;">
+    <div class="form-topbar">
+      <div class="topbar-brand">Dr. Himel | Rx System</div>
+      <div class="topbar-loc">
+        <div class="topbar-loc-dot"></div>
+        <span id="topbar-loc-name">—</span>
+      </div>
+    </div>
+
+    <div class="form-body" id="form-body">
+
+      <!-- Patient Details -->
+      <div class="section-card" id="patient-section">
+        <div class="section-title">Patient Details</div>
+        <div class="form-grid">
+          <div class="f-group">
+            <label class="f-label">Patient Name</label>
+            <input class="f-input" id="p-name" type="text" placeholder="Full name">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Age</label>
+            <input class="f-input" id="p-age" type="number" placeholder="Years" min="0">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Height (m)</label>
+            <input class="f-input" id="p-height" type="number" step="0.01" placeholder="e.g. 1.72">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Weight (kg)</label>
+            <input class="f-input" id="p-weight" type="number" placeholder="e.g. 65">
+          </div>
+        </div>
+      </div>
+
+      <!-- Medicines -->
+      <div class="section-card">
+        <div class="section-title">Prescription (Rx)</div>
+        <div class="med-table-wrap">
+          <table class="med-table" id="med-table">
+            <thead>
+              <tr>
+                <th style="width:36px;">#</th>
+                <th style="width:100px;">Type</th>
+                <th>Medicine Name</th>
+                <th style="width:90px;">Dose / Qty</th>
+                <th style="width:160px;">Schedule (M+A+N)</th>
+                <th style="width:80px;">Duration</th>
+                <th style="width:40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="med-tbody"></tbody>
+          </table>
+        </div>
+        <button class="add-med-btn" onclick="addMedRow()">+ Add Medicine</button>
+      </div>
+
+      <!-- Tests -->
+      <div class="section-card">
+        <div class="section-title">Suggested Tests</div>
+        <div class="test-chips" id="test-chips"></div>
+        <div class="test-add-row">
+          <input class="test-input" id="test-input" placeholder="e.g. CBC, Urine R/E, Fasting BSL..." onkeydown="if(event.key==='Enter')addTest()">
+          <button class="test-add-btn" onclick="addTest()">Add Test</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="section-card" style="background:linear-gradient(135deg,#fff0f9,white);">
+        <div class="form-actions">
+          <button class="btn-print" onclick="printRx()">🖨️ &nbsp; Print Prescription</button>
+          <button class="btn-next-patient" onclick="nextPatient()">Next Patient &nbsp; →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PRINT AREA ==================== -->
+<div id="rx-printout"></div>
+
+<script>
+/* ============================================================
+   STATE
+============================================================ */
+const PASS = "I am Hasan";
+let selectedLoc = 0;
+let medCount = 0;
+let tests = [];
+
+const LOCATIONS = {
+  1: { short: "RAYERBAG CENTER", full: "RAYERBAG CENTER, RAYERBAG, DHAKA" },
+  2: { short: "DHANMONDI 27", full: "DHANMONDI 27 ALLYWAY, DHAKA" }
+};
+
+const MED_TYPES = ["Tab","Cap","Syrup","Suspension","Injection","Sachet","Drop","Suppository","Inhaler","Cream/Oint","Powder"];
+const DURATIONS = ["3 days","5 days","7 days","10 days","14 days","1 month","2 months","3 months","Until review","As needed"];
+
+/* ============================================================
+   TRANSITIONS
+============================================================ */
+function showPage(fromId, toId) {
+  const from = document.getElementById(fromId);
+  const to   = document.getElementById(toId);
+  from.classList.add('page-exit');
+  setTimeout(() => {
+    from.classList.remove('active','page-exit');
+    from.style.display = 'none';
+    to.style.display = 'flex';
+    to.classList.add('active','page-enter');
+    setTimeout(() => to.classList.remove('page-enter'), 600);
+  }, 340);
+}
+
+/* ============================================================
+   LOGIN
+============================================================ */
+function toggleEye() {
+  const inp = document.getElementById('pw-input');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function doLogin() {
+  const val = document.getElementById('pw-input').value;
+  const btn = document.getElementById('login-btn');
+
+  // Ripple
+  const r = document.createElement('span');
+  r.className = 'ripple-effect';
+  r.style.left = '50%'; r.style.top = '50%';
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 700);
+
+  if (val === PASS) {
+    btn.textContent = '✓ Authenticated';
+    btn.style.background = 'linear-gradient(135deg, #2ecc71, #1a7a44)';
+    setTimeout(() => showPage('page-login','page-location'), 500);
+  } else {
+    const popup = document.getElementById('error-popup');
+    popup.classList.add('show');
+    setTimeout(() => popup.classList.remove('show'), 2200);
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').style.borderColor = '#ff4d80';
+    setTimeout(() => document.getElementById('pw-input').style.borderColor = '', 1500);
+  }
+}
+
+/* ============================================================
+   LOCATION
+============================================================ */
+function selectLocation(n) {
+  selectedLoc = n;
+  document.getElementById('loc-card-1').classList.toggle('selected', n===1);
+  document.getElementById('loc-card-2').classList.toggle('selected', n===2);
+  document.getElementById('loc-continue').classList.add('visible');
+}
+
+function goToForm() {
+  if (!selectedLoc) return;
+  document.getElementById('topbar-loc-name').textContent = LOCATIONS[selectedLoc].short;
+  showPage('page-location','page-form');
+  setTimeout(initForm, 500);
+}
+
+/* ============================================================
+   FORM INIT
+============================================================ */
+function initForm() {
+  document.getElementById('med-tbody').innerHTML = '';
+  medCount = 0;
+  tests = [];
+  renderTests();
+  clearPatient();
+  addMedRow();
+}
+
+function clearPatient() {
+  ['p-name','p-age','p-height','p-weight'].forEach(id => document.getElementById(id).value = '');
+}
+
+/* ============================================================
+   MEDICINES
+============================================================ */
+function addMedRow() {
+  medCount++;
+  const tbody = document.getElementById('med-tbody');
+  const tr = document.createElement('tr');
+  tr.className = 'med-row-anim';
+  tr.id = 'med-row-' + medCount;
+
+  // Type options
+  let typeOpts = MED_TYPES.map(t => `<option>${t}</option>`).join('');
+  // Duration options
+  let durOpts = DURATIONS.map(d => `<option>${d}</option>`).join('');
+
+  tr.innerHTML = `
+    <td style="font-weight:700;color:var(--pink-deep);font-size:14px;text-align:center;">${medCount}</td>
+    <td><select class="med-select med-type">${typeOpts}</select></td>
+    <td><input class="med-input med-name" type="text" placeholder="Medicine name + strength"></td>
+    <td><input class="med-input med-qty" type="text" placeholder="e.g. 500mg"></td>
+    <td>
+      <div class="dose-row">
+        <div class="dose-cell on" onclick="toggleDose(this)" title="Morning">M</div>
+        <span class="dose-sep">+</span>
+        <div class="dose-cell on" onclick="toggleDose(this)" title="Afternoon">A</div>
+        <span class="dose-sep">+</span>
+        <div class="dose-cell on" onclick="toggleDose(this)" title="Night">N</div>
+      </div>
+    </td>
+    <td><select class="med-select med-dur">${durOpts}</select></td>
+    <td><button class="del-btn" onclick="delMedRow(${medCount})">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function toggleDose(el) {
+  el.classList.toggle('on');
+}
+
+function delMedRow(n) {
+  const row = document.getElementById('med-row-' + n);
+  if (row) row.remove();
+  renumberMeds();
+}
+
+function renumberMeds() {
+  document.querySelectorAll('#med-tbody tr').forEach((tr, i) => {
+    tr.cells[0].textContent = i + 1;
+  });
+}
+
+/* ============================================================
+   TESTS
+============================================================ */
+function addTest() {
+  const inp = document.getElementById('test-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  tests.push(val);
+  inp.value = '';
+  renderTests();
+}
+
+function removeTest(i) {
+  tests.splice(i, 1);
+  renderTests();
+}
+
+function renderTests() {
+  const wrap = document.getElementById('test-chips');
+  wrap.innerHTML = tests.map((t,i) => `
+    <div class="test-chip">
+      ${t}
+      <button class="test-chip-del" onclick="removeTest(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   NEXT PATIENT
+============================================================ */
+function nextPatient() {
+  spawnParticles();
+  const fb = document.getElementById('form-body');
+  fb.classList.add('patient-reset-anim');
+  fb.addEventListener('animationend', () => fb.classList.remove('patient-reset-anim'), { once: true });
+  setTimeout(() => {
+    clearPatient();
+    document.getElementById('med-tbody').innerHTML = '';
+    medCount = 0;
+    tests = [];
+    renderTests();
+    addMedRow();
+  }, 200);
+}
+
+function spawnParticles() {
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 6 + Math.random() * 10;
+      const x = 40 + Math.random() * 60;
+      const colors = ['#e91e8c','#f48fb1','#fce4f3','#9c0e5a','#ff6ec7'];
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${x}%;bottom:${20 + Math.random()*20}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration:${0.8+Math.random()*0.6}s;
+      `;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1500);
+    }, i * 60);
+  }
+}
+
+/* ============================================================
+   PRINT PRESCRIPTION
+============================================================ */
+function toRoman(n) {
+  const v=[1000,900,500,400,100,90,50,40,10,9,5,4,1];
+  const s=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"];
+  let r='';
+  for(let i=0;i<v.length;i++) while(n>=v[i]){r+=s[i];n-=v[i];}
+  return r;
+}
+
+function getDoseStr(doseRow) {
+  const cells = doseRow.querySelectorAll('.dose-cell');
+  return Array.from(cells).map(c => c.classList.contains('on') ? '1' : '0').join('+');
+}
+
+function getDoseDisplay(doseRow) {
+  const cells = doseRow.querySelectorAll('.dose-cell');
+  const labels = ['M','A','N'];
+  return Array.from(cells).map((c,i) => ({
+    label: labels[i],
+    on: c.classList.contains('on')
+  }));
+}
+
+const MEDS_PER_PAGE = 9;
+
+function printRx() {
+  // Collect data
+  const name   = document.getElementById('p-name').value || '—';
+  const age    = document.getElementById('p-age').value || '—';
+  const height = document.getElementById('p-height').value || '—';
+  const weight = document.getElementById('p-weight').value || '—';
+  const loc    = LOCATIONS[selectedLoc];
+  const today  = new Date().toLocaleDateString('en-BD', {day:'2-digit',month:'short',year:'numeric'});
+
+  // Collect medicines
+  const rows = document.querySelectorAll('#med-tbody tr');
+  const meds = [];
+  rows.forEach(row => {
+    const n   = row.querySelector('.med-name')?.value?.trim();
+    if (!n) return;
+    const type = row.querySelector('.med-type')?.value || 'Tab';
+    const qty  = row.querySelector('.med-qty')?.value?.trim() || '';
+    const dur  = row.querySelector('.med-dur')?.value || '';
+    const doseRow = row.querySelector('.dose-row');
+    const doseArr = doseRow ? getDoseDisplay(doseRow) : [{label:'M',on:true},{label:'A',on:true},{label:'N',on:true}];
+    meds.push({ n, type, qty, dur, doseArr });
+  });
+
+  // Page header HTML
+  const headerHTML = (continued) => `
+    <div class="rx-page-header">
+      <div>
+        <div class="rx-clinic-name">CENTER OF HEALTH</div>
+        <div class="rx-clinic-tagline">Digital Prescription System</div>
+      </div>
+      <div class="rx-doc-block">
+        <div class="rx-doc-name">DR. MD MEHEDI HASAN CHOWDHURY HIMEL</div>
+        <div class="rx-doc-degree">MBBS, MD (Medicine), FCPS (Fellow Candidate), BSMMU</div>
+        <div class="rx-doc-exp">Resident Physician, BSMMU Hospital · Part-time Chamber Practice</div>
+        <div class="rx-chamber-line">📍 ${loc.full}</div>
+        <div class="rx-doc-contact">Booking: +8801845601139</div>
+      </div>
+    </div>
+    ${continued ? '<div class="rx-continued">— Continued from previous page —</div>' : ''}
+  `;
+
+  // Patient strip
+  const patientStrip = `
+    <div class="rx-patient-strip">
+      <span><strong>Patient:</strong> ${name}</span>
+      <span><strong>Age:</strong> ${age} yrs</span>
+      <span><strong>Height:</strong> ${height} m</span>
+      <span><strong>Weight:</strong> ${weight} kg</span>
+    </div>
+    <div class="rx-date-line">Date: ${today}</div>
+  `;
+
+  // Tests HTML
+  const testsHTML = tests.length ? `
+    <div class="rx-tests-box">
+      <div class="rx-tests-title">Suggested Tests</div>
+      <div class="rx-tests-list">
+        ${tests.map(t => `<div class="rx-test-item"><span class="rx-test-bullet">▶</span> ${t}</div>`).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  // Build medicine items HTML
+  function medItemHTML(med, num) {
+    const doseBoxes = med.doseArr.map(d => `<div class="rx-dose-box ${d.on?'filled':''}">${d.label}</div>`).join('<span class="rx-dose-sep">+</span>');
+    return `
+      <div class="rx-med-item">
+        <div class="rx-med-num">${toRoman(num)}.</div>
+        <div class="rx-med-details">
+          <div class="rx-med-name">
+            <span class="rx-med-type-badge">${med.type}</span>
+            ${med.n} ${med.qty ? '· <span style="color:#555;font-weight:400;">'+med.qty+'</span>' : ''}
+          </div>
+          <div class="rx-med-dose">
+            <div class="rx-dose-boxes">${doseBoxes}</div>
+            <span style="margin-left:8px;color:#777;">— ${med.dur}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Signature block
+  const signBlock = `
+    <div class="rx-footer">
+      <div class="rx-sign-block">
+        <div style="height:40px;"></div>
+        <div class="rx-sign-line"></div>
+        <div class="rx-sign-name">Dr. Mehedi Hasan Chowdhury Himel</div>
+        <div class="rx-sign-title">MBBS, MD · BSMMU</div>
+      </div>
+    </div>
+  `;
+
+  // Watermark + seal
+  const decor = `
+    <div class="rx-watermark">Rx</div>
+    <div class="rx-seal">CENTER OF HEALTH<br>VERIFIED</div>
+  `;
+
+  // Split meds into pages
+  const pages = [];
+  for (let i = 0; i < Math.max(1, Math.ceil(meds.length / MEDS_PER_PAGE)); i++) {
+    pages.push(meds.slice(i * MEDS_PER_PAGE, (i + 1) * MEDS_PER_PAGE));
+  }
+
+  let fullHTML = '';
+  pages.forEach((pageMeds, pageIdx) => {
+    const isFirst = pageIdx === 0;
+    const isLast  = pageIdx === pages.length - 1;
+    const medOffset = pageIdx * MEDS_PER_PAGE;
+
+    const medsHTML = pageMeds.map((m, i) => medItemHTML(m, medOffset + i + 1)).join('');
+
+    fullHTML += `
+      <div class="rx-page-wrap" style="position:relative;padding:6mm 8mm 10mm;background:white;box-sizing:border-box;${pageIdx>0?'page-break-before:always;':''}">
+        ${decor}
+        ${headerHTML(!isFirst)}
+        ${isFirst ? patientStrip : ''}
+        <div class="rx-body">
+          <div class="rx-left">
+            <div class="rx-symbol-row">
+              <div class="rx-symbol">Rx</div>
+              <div class="rx-symbol-line"></div>
+            </div>
+            ${medsHTML || '<div style="color:#aaa;font-size:13px;font-style:italic;padding:10px 0;">No medicines prescribed.</div>'}
+          </div>
+          <div class="rx-right">
+            ${isFirst ? testsHTML : ''}
+          </div>
+        </div>
+        ${isLast ? signBlock : '<div style="text-align:center;margin-top:20px;font-size:10px;color:#aaa;font-style:italic;">Continued on next page...</div>'}
+      </div>
+    `;
+  });
+
+  document.getElementById('rx-printout').innerHTML = fullHTML;
+  setTimeout(() => window.print(), 200);
+}
+</script>
+</body>
+</html>
