@@ -9,13 +9,13 @@
 :root {
   --navy:     #051329;
   --navy2:    #0a1f3d;
-  --teal:     #0d9488;  /* Human-selected premium clinical pairing color */
-  --teal-lt:  #f0fdfa;  /* Soft tint bg for accents */
+  --teal:     #0d9488;  
+  --teal-lt:  #f0fdfa;  
   --blue:     #0f52ba;
   --blue-lt:  #1e73be;
   --sky:      #f0f5fc;
   --sky2:     #d1e3f8;
-  --accent:   #0d9488;  /* Main secondary accent matching elite hospital style */
+  --accent:   #0d9488;  
   --white:    #ffffff;
   --off:      #f8fafc;
   --text:     #0f172a;
@@ -134,8 +134,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
 
 /* Compact Input Fields */
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg-2{grid-template-columns:repeat(2,1fr);}
 .fg-3{grid-template-columns:repeat(3,1fr);}
 .fg-4{grid-template-columns:repeat(4,1fr);}
+.fg-5{grid-template-columns:repeat(5,1fr);}
 .fg-full{grid-column:1/-1;}
 .fl{display:flex;flex-direction:column;gap:6px;}
 .fl label{font-size:11px;font-weight:700;color:var(--text-md);text-transform:uppercase;letter-spacing:0.02em;}
@@ -146,6 +148,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
   font-size:13.5px;font-family:'DM Sans',sans-serif;color:var(--text);
   background:#fff;outline:none;transition:all .2s ease;
 }
+textarea.fi {resize:vertical; min-height:40px; font-family:inherit;}
 .fi:focus,.fsel:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.12);}
 
 /* Preset Quick Chips */
@@ -156,7 +159,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
 
 /* HIGH CONTRAST SEARCH DROPDOWNS & VISIBILITY FIX */
 .srch-wrap{position:relative;}
-.srch-wrap:focus-within{z-index:9999;} /* Absolute fix to push open suggestions overlay on top of adjacent components */
+.srch-wrap:focus-within{z-index:9999;} 
 
 .srch-inp{
   width:100%;padding:11px 36px 11px 14px;
@@ -193,7 +196,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
 .vital-field{background:#f8fafc;padding:8px;border-radius:6px;border:1px solid #e2e8f0;}
 
 /* Medicine Table Styles */
-.med-wrap{overflow-x:auto;}
+.med-wrap{
+  overflow-x:auto;
+  min-height: 350px;
+  max-height: 550px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px;
+}
 .med-tbl{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:800px;}
 .med-tbl th{padding:6px 8px;text-align:left;font-size:11px;font-weight:700;color:var(--text-lt);text-transform:uppercase;}
 .med-tbl td{padding:4px;vertical-align:middle;}
@@ -247,8 +258,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
 .rx-chamber-label{font-size:14px;font-weight:700;color:#0f52ba;}
 .rx-chamber-addr{font-size:11px;font-weight:600;color:#051329;max-width:240px;text-align:right;}
 
-.rx-patient-info{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin-bottom:6px;border-bottom:1px dashed #cbd5e1;padding-bottom:8px;}
-.rx-date{font-size:11px;color:#64748b;text-align:right;margin-bottom:12px;}
+/* UPDATE: Styled Repositioned Date */
+.rx-date{font-size:14px;font-weight:700;color:#051329;margin-top:8px;}
+
+.rx-patient-info{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin-bottom:12px;border-bottom:1px dashed #cbd5e1;padding-bottom:8px;}
 
 .rx-body{display:flex;gap:20px;margin-top:8px;}
 .rx-col-side{
@@ -410,8 +423,17 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
         <div class="card-header-title">Patient Demographics</div>
       </div>
       <div class="card-body">
-        <div class="fg fg-4">
+        <div class="fg fg-5">
           <div class="fl"><label>Patient Name</label><input class="fi" id="p-name" type="text" placeholder="Full name"></div>
+          <div class="fl">
+            <label>Gender</label>
+            <select class="fsel" id="p-gender">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
           <div class="fl"><label>Age (Yrs)</label><input class="fi" id="p-age" type="number" placeholder="Years"></div>
           <div class="fl"><label>Contact</label><input class="fi" id="p-contact" type="tel" placeholder="01XXXXXXXXX"></div>
           <div class="fl"><label>Address / District</label><input class="fi" id="p-address" type="text" placeholder="Location"></div>
@@ -477,7 +499,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
               <div class="vital-field"><label>Pulse (bpm)</label><input class="fi" id="v-pulse" style="padding:6px;" type="text" placeholder="72"></div>
               <div class="vital-field"><label>SpO₂ (%)</label><input class="fi" id="v-spo2" style="padding:6px;" type="text" placeholder="98"></div>
               <div class="vital-field"><label>Weight (kg)</label><input class="fi" id="p-weight" style="padding:6px;" type="number" placeholder="60"></div>
-              <div class="vital-field"><label>Height (m)</label><input class="fi" id="p-height" style="padding:6px;" type="number" step="0.01" placeholder="1.65"></div>
+              <div class="vital-field"><label>Height</label><input class="fi" id="p-height" style="padding:6px;" type="text" placeholder="e.g. 5'6&quot; or 165cm"></div>
             </div>
           </div>
           
@@ -508,6 +530,25 @@ body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);mi
           </table>
         </div>
         <button class="add-row-btn" onclick="addMed()">+ Add Next Medication Line Item</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">📝</div>
+        <div class="card-header-title">Notes & Patient Advice</div>
+      </div>
+      <div class="card-body">
+        <div class="fg fg-2">
+          <div class="fl">
+            <label>Clinical Notes (Internal / Prints on Sidebar)</label>
+            <textarea class="fi" id="p-notes" rows="2" placeholder="Write any specific patient notes here..."></textarea>
+          </div>
+          <div class="fl">
+            <label>Suggestions / Advice (Prints at bottom)</label>
+            <textarea class="fi" id="p-advice" rows="2" placeholder="খাবার নিয়ম, বা অন্যান্য উপদেশ..."></textarea>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -847,7 +888,7 @@ function setMedName(idx,val){ document.getElementById('mr-'+idx).querySelector('
 
 /* ==================== SYSTEM FLUSH & PRINTER ENG ==================== */
 function resetForm(){
-  ['p-name','p-age','p-height','p-weight','p-contact','p-address','v-bp','v-temp','v-pulse','v-spo2'].forEach(id=>{
+  ['p-name','p-gender','p-age','p-height','p-weight','p-contact','p-address','v-bp','v-temp','v-pulse','v-spo2','p-notes','p-advice'].forEach(id=>{
     if(document.getElementById(id)) document.getElementById(id).value='';
   });
   phSelected=[]; cdSelected=[]; tests=[]; document.getElementById('med-tbody').innerHTML=''; medIdx=0;
@@ -862,9 +903,14 @@ function nextPatient(){
 function doPrint(){
   const P = {
     name: document.getElementById('p-name').value.trim()||'Patient Specimen',
-    age: document.getElementById('p-age').value.trim(), contact: document.getElementById('p-contact').value.trim(),
-    address: document.getElementById('p-address').value.trim(), weight: document.getElementById('p-weight').value.trim(),
-    height: document.getElementById('p-height').value.trim()
+    gender: document.getElementById('p-gender').value,
+    age: document.getElementById('p-age').value.trim(), 
+    contact: document.getElementById('p-contact').value.trim(),
+    address: document.getElementById('p-address').value.trim(), 
+    weight: document.getElementById('p-weight').value.trim(),
+    height: document.getElementById('p-height').value.trim(),
+    notes: document.getElementById('p-notes').value.trim(),
+    advice: document.getElementById('p-advice').value.trim()
   };
   const V = {
     bp: document.getElementById('v-bp').value.trim(), temp: document.getElementById('v-temp').value.trim(),
@@ -896,12 +942,15 @@ function doPrint(){
   if(V.pulse) vitalsLi+=`<li><span>Pulse:</span><strong>${V.pulse} bpm</strong></li>`;
   if(V.spo2) vitalsLi+=`<li><span>SpO₂:</span><strong>${V.spo2} %</strong></li>`;
   if(P.weight) vitalsLi+=`<li><span>Weight:</span><strong>${P.weight} kg</strong></li>`;
-  if(P.height) vitalsLi+=`<li><span>Height:</span><strong>${P.height} m</strong></li>`;
+  if(P.height) vitalsLi+=`<li><span>Height:</span><strong>${P.height}</strong></li>`;
   if(vitalsLi){
     leftBoxes += `<div class="rx-box"><div class="rx-box-title">O/E (Vitals)</div><ul class="rx-box-list vitals">${vitalsLi}</ul></div>`;
   }
   if(tests.length){
     leftBoxes += `<div class="rx-box"><div class="rx-box-title">Investigations</div><ul class="rx-box-list">${tests.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  }
+  if(P.notes){
+    leftBoxes += `<div class="rx-box"><div class="rx-box-title">Notes</div><div style="font-size:11px; color:#1e293b; padding:4px 0; white-space:pre-wrap;">${P.notes}</div></div>`;
   }
 
   const PAGE_LIMIT = 9; const pages = [];
@@ -911,6 +960,7 @@ function doPrint(){
     const isFirst = pi===0, isLast = pi===pages.length-1;
     return `
       <div class="rx-page">
+        <!-- UPDATE: Placed the Date in the Header Block on the Right Side -->
         <div class="rx-header">
           <div>
             <div class="rx-doc-name">${appSettings.docName}</div>
@@ -921,11 +971,11 @@ function doPrint(){
           <div style="text-align:right;">
             <div class="rx-chamber-label">${appSettings.centerName}</div>
             <div class="rx-chamber-addr">${appSettings.chamberAddr || loc.full}</div>
+            <div class="rx-date">Date: ${dStr}</div>
           </div>
         </div>
         
-        ${isFirst ? `<div class="rx-patient-info"><span><strong>Patient:</strong> ${P.name}</span>${P.age?`<span><strong>Age:</strong> ${P.age} Yrs</span>`:''}${P.contact?`<span><strong>Mob:</strong> ${P.contact}</span>`:''}</div>` : ''}
-        <div class="rx-date">Date: ${dStr}</div>
+        ${isFirst ? `<div class="rx-patient-info"><span><strong>Patient:</strong> ${P.name}</span>${P.age?`<span><strong>Age:</strong> ${P.age} Yrs</span>`:''}${P.gender?`<span><strong>Gender:</strong> ${P.gender}</span>`:''}${P.contact?`<span><strong>Mob:</strong> ${P.contact}</span>`:''}</div>` : ''}
 
         <div class="rx-body">
           <div class="rx-col-side">${isFirst ? leftBoxes : '<div style="font-size:11px;color:#94a3b8;font-style:italic">Clinical details on primary page</div>'}</div>
@@ -949,6 +999,9 @@ function doPrint(){
                 </div>
               </div>
             `).join('')}
+            
+            ${isLast && P.advice ? `<div style="margin-top:20px; padding-top:12px; border-top:1px dashed #cbd5e1;"><div style="font-size:12px; font-weight:700; color:#0f52ba; margin-bottom:6px; text-transform:uppercase;">Advice / Suggestions:</div><div style="font-size:13px; color:#051329; white-space:pre-wrap; line-height:1.5;">${P.advice}</div></div>` : ''}
+            
             ${isLast?'<div class="rx-end">--- End of Clinical Evaluation ---</div>':''}
           </div>
         </div>
